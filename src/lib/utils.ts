@@ -20,6 +20,14 @@ export function formatPercentage(value: number): string {
 }
 
 /**
+ * Alias curto para formatPercentage — exibe com sinal (ex: +14,22%)
+ */
+export function formatPercent(value: number): string {
+  const sign = value >= 0 ? '+' : ''
+  return `${sign}${value.toFixed(2).replace('.', ',')}%`
+}
+
+/**
  * Formata uma data ISO para o formato brasileiro
  */
 export function formatDate(dateString: string): string {

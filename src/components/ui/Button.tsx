@@ -1,31 +1,30 @@
 import type { ButtonHTMLAttributes } from 'react'
 
-type ButtonVariant = 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger'
-type ButtonSize = 'sm' | 'md' | 'lg'
+type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'danger'
+type ButtonSize    = 'sm' | 'md' | 'lg'
 
 interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: ButtonVariant
-  size?: ButtonSize
+  variant?:   ButtonVariant
+  size?:      ButtonSize
   isLoading?: boolean
 }
 
-const variantClasses: Record<ButtonVariant, string> = {
-  primary: 'bg-blue-600 text-white hover:bg-blue-700 focus:ring-blue-500',
-  secondary: 'bg-gray-600 text-white hover:bg-gray-700 focus:ring-gray-500',
-  outline: 'border border-gray-300 text-gray-700 hover:bg-gray-50 focus:ring-blue-500 dark:border-gray-600 dark:text-gray-300 dark:hover:bg-gray-800',
-  ghost: 'text-gray-700 hover:bg-gray-100 focus:ring-blue-500 dark:text-gray-300 dark:hover:bg-gray-800',
-  danger: 'bg-red-600 text-white hover:bg-red-700 focus:ring-red-500',
+const variantMap: Record<ButtonVariant, string> = {
+  primary:   'ep-btn ep-btn-gold',
+  secondary: 'ep-btn ep-btn-ghost',
+  ghost:     'ep-btn ep-btn-ghost',
+  danger:    'ep-btn ep-btn-danger',
 }
 
-const sizeClasses: Record<ButtonSize, string> = {
-  sm: 'px-3 py-1.5 text-sm',
-  md: 'px-4 py-2 text-sm',
-  lg: 'px-6 py-3 text-base',
+const sizeMap: Record<ButtonSize, string> = {
+  sm: 'text-xs px-3 py-1.5',
+  md: '',           // ep-btn já define os defaults
+  lg: 'text-base px-6 py-3',
 }
 
 export function Button({
-  variant = 'primary',
-  size = 'md',
+  variant   = 'primary',
+  size      = 'md',
   isLoading = false,
   className = '',
   disabled,
@@ -34,13 +33,13 @@ export function Button({
 }: ButtonProps) {
   return (
     <button
-      className={`inline-flex items-center justify-center rounded-lg font-medium transition-colors focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed ${variantClasses[variant]} ${sizeClasses[size]} ${className}`}
+      className={`${variantMap[variant]} ${sizeMap[size]} ${className}`.trim()}
       disabled={disabled || isLoading}
       {...props}
     >
       {isLoading && (
         <svg
-          className="mr-2 h-4 w-4 animate-spin"
+          className="mr-1.5 h-4 w-4 animate-spin"
           xmlns="http://www.w3.org/2000/svg"
           fill="none"
           viewBox="0 0 24 24"

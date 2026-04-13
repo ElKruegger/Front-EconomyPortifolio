@@ -1,9 +1,357 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,300;0,14..32,400;0,14..32,500;0,14..32,600;0,14..32,700;1,14..32,400&display=swap');
 @import "tailwindcss";
 
-/* Custom base styles */
+/* ──────────────────────────────────────────────────────────────────────────────
+   Economy Portfolio — Design System v2
+   Light mode as default · Dark mode via [data-theme="dark"]
+
+   Palette philosophy:
+   · Warm neutrals — not blue-gray. Feels human, not template.
+   · Amber gold — #B8922A light / #C8A951 dark. Sparing, precious.
+   · Light: paper whites, real shadows, no borders on cards.
+   · Dark: warm charcoal, not navy. Borders replace shadows.
+────────────────────────────────────────────────────────────────────────────── */
+
 @layer base {
-  body {
-    @apply bg-gray-50 text-gray-900 dark:bg-gray-950 dark:text-gray-100;
-    @apply min-h-screen antialiased;
+  /* Light mode (default) */
+  :root {
+    --ep-bg:          #F5F4F0;
+    --ep-surface:     #FFFFFF;
+    --ep-surface-2:   #EFEDE8;
+    --ep-surface-3:   #E5E3DC;
+
+    --ep-gold:        #B8922A;
+    --ep-gold-light:  #C9A53A;
+    --ep-gold-dim:    rgba(184,146,42,0.09);
+    --ep-gold-border: rgba(184,146,42,0.22);
+    --ep-on-gold:     #111110;
+
+    --ep-text:        #1A1917;
+    --ep-text-muted:  #6B6963;
+    --ep-text-faint:  #A09E96;
+
+    --ep-border:      rgba(26,25,23,0.08);
+    --ep-border-md:   rgba(26,25,23,0.13);
+
+    --ep-green:       #16803C;
+    --ep-red:         #C0392B;
+
+    --ep-shadow:      0 1px 3px rgba(0,0,0,0.07), 0 4px 16px rgba(0,0,0,0.05);
+    --ep-shadow-sm:   0 1px 2px rgba(0,0,0,0.05), 0 2px 8px rgba(0,0,0,0.04);
+    --ep-shadow-lg:   0 4px 8px rgba(0,0,0,0.08), 0 12px 32px rgba(0,0,0,0.08);
+
+    --ep-sidebar-bg:     #FAFAF7;
+    --ep-sidebar-border: rgba(26,25,23,0.08);
   }
+
+  /* Dark mode */
+  [data-theme="dark"] {
+    --ep-bg:          #111110;
+    --ep-surface:     #1C1C1A;
+    --ep-surface-2:   #262624;
+    --ep-surface-3:   #302F2C;
+
+    --ep-gold:        #C8A951;
+    --ep-gold-light:  #DFC06A;
+    --ep-gold-dim:    rgba(200,169,81,0.12);
+    --ep-gold-border: rgba(200,169,81,0.22);
+    --ep-on-gold:     #111110;
+
+    --ep-text:        #EDEDEA;
+    --ep-text-muted:  #8C8B82;
+    --ep-text-faint:  #52514D;
+
+    --ep-border:      rgba(255,255,255,0.07);
+    --ep-border-md:   rgba(255,255,255,0.11);
+
+    --ep-green:       #22C55E;
+    --ep-red:         #EF4444;
+
+    --ep-shadow:      0 4px 24px rgba(0,0,0,0.50);
+    --ep-shadow-sm:   0 2px 8px rgba(0,0,0,0.35);
+    --ep-shadow-lg:   0 8px 32px rgba(0,0,0,0.60);
+
+    --ep-sidebar-bg:     #161614;
+    --ep-sidebar-border: rgba(255,255,255,0.07);
+  }
+
+  * { box-sizing: border-box; }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    background-color: var(--ep-bg);
+    color: var(--ep-text);
+    min-height: 100vh;
+    font-family: 'Inter', 'SF Pro Text', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--ep-border-md); border-radius: 4px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--ep-text-faint); }
+
+  ::selection {
+    background: var(--ep-gold-dim);
+    color: var(--ep-gold);
+  }
+
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.4) opacity(0.6);
+    cursor: pointer;
+  }
+  [data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+    filter: invert(0.7);
+  }
+
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-box-shadow: 0 0 0 40px var(--ep-surface) inset \!important;
+    -webkit-text-fill-color: var(--ep-text) \!important;
+    caret-color: var(--ep-text);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ep-gold);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+}
+
+/* Keyframes */
+@keyframes ep-shimmer {
+  0%   { background-position: -200% 0; }
+  100% { background-position:  200% 0; }
+}
+
+@keyframes ep-fade-in {
+  from { opacity: 0; transform: translateY(4px); }
+  to   { opacity: 1; transform: translateY(0);   }
+}
+
+@keyframes ep-scale-in {
+  from { opacity: 0; transform: scale(0.97); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+@layer utilities {
+
+  .ep-surface   { background-color: var(--ep-surface);   }
+  .ep-surface-2 { background-color: var(--ep-surface-2); }
+  .ep-surface-3 { background-color: var(--ep-surface-3); }
+  .ep-border    { border: 1px solid var(--ep-border);    }
+  .ep-border-md { border: 1px solid var(--ep-border-md); }
+
+  /* Card: shadow in light, border in dark */
+  .ep-card {
+    background-color: var(--ep-surface);
+    border-radius: 0.875rem;
+    box-shadow: var(--ep-shadow);
+    border: 1px solid transparent;
+    transition: box-shadow 200ms ease, border-color 200ms ease;
+  }
+  [data-theme="dark"] .ep-card {
+    box-shadow: none;
+    border-color: var(--ep-border);
+  }
+  .ep-card:hover {
+    box-shadow: var(--ep-shadow-lg);
+  }
+  [data-theme="dark"] .ep-card:hover {
+    box-shadow: none;
+    border-color: var(--ep-border-md);
+  }
+
+  /* Input */
+  .ep-input {
+    width: 100%;
+    background-color: var(--ep-surface-2);
+    border: 1px solid var(--ep-border-md);
+    border-radius: 0.625rem;
+    padding: 0.5625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ep-text);
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+  }
+  .ep-input::placeholder { color: var(--ep-text-faint); }
+  .ep-input:focus {
+    border-color: var(--ep-gold);
+    background-color: var(--ep-surface);
+    box-shadow: 0 0 0 3px var(--ep-gold-dim);
+  }
+
+  /* Select */
+  .ep-select {
+    width: 100%;
+    background-color: var(--ep-surface-2);
+    border: 1px solid var(--ep-border-md);
+    border-radius: 0.625rem;
+    padding: 0.5625rem 2.25rem 0.5625rem 0.875rem;
+    font-size: 0.875rem;
+    color: var(--ep-text);
+    outline: none;
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%23A09E96'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 0.625rem center;
+    background-size: 0.875rem;
+  }
+  [data-theme="dark"] .ep-select {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 24 24' stroke='%238C8B82'%3E%3Cpath stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M19 9l-7 7-7-7'/%3E%3C/svg%3E");
+  }
+  .ep-select:focus {
+    border-color: var(--ep-gold);
+    box-shadow: 0 0 0 3px var(--ep-gold-dim);
+  }
+  .ep-select option {
+    background-color: var(--ep-surface);
+    color: var(--ep-text);
+  }
+
+  /* Buttons */
+  .ep-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    padding: 0.5625rem 1rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 150ms ease;
+    border: none;
+    outline: none;
+    white-space: nowrap;
+  }
+  .ep-btn:focus-visible {
+    outline: 2px solid var(--ep-gold);
+    outline-offset: 2px;
+  }
+  .ep-btn-primary {
+    background-color: var(--ep-gold);
+    color: var(--ep-on-gold);
+  }
+  .ep-btn-primary:hover {
+    background-color: var(--ep-gold-light);
+  }
+  .ep-btn-ghost {
+    background-color: transparent;
+    color: var(--ep-text-muted);
+    border: 1px solid var(--ep-border-md);
+  }
+  .ep-btn-ghost:hover {
+    background-color: var(--ep-surface-2);
+    color: var(--ep-text);
+  }
+
+  /* Tab underline pattern — no pill, no fill */
+  .ep-tabs {
+    display: flex;
+    gap: 0;
+    border-bottom: 1px solid var(--ep-border);
+  }
+  .ep-tab {
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--ep-text-faint);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    cursor: pointer;
+    background: transparent;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+    transition: color 150ms ease, border-color 150ms ease;
+    white-space: nowrap;
+  }
+  .ep-tab:hover {
+    color: var(--ep-text-muted);
+  }
+  .ep-tab.active {
+    color: var(--ep-text);
+    border-bottom-color: var(--ep-gold);
+    font-weight: 600;
+  }
+
+  /* Accent bar — 2px color stripe under KPI value, replaces colored text */
+  .ep-accent-bar {
+    height: 2px;
+    width: 28px;
+    border-radius: 2px;
+  }
+
+  /* Badge */
+  .ep-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.1875rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+  }
+  .ep-badge-gold {
+    background-color: var(--ep-gold-dim);
+    color: var(--ep-gold);
+    border: 1px solid var(--ep-gold-border);
+    padding: 0.1875rem 0.5rem;
+    border-radius: 0.375rem;
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  /* Skeleton loader */
+  .ep-skeleton {
+    background: linear-gradient(
+      90deg,
+      var(--ep-surface-2) 25%,
+      var(--ep-surface-3) 50%,
+      var(--ep-surface-2) 75%
+    );
+    background-size: 200% 100%;
+    animation: ep-shimmer 1.5s infinite;
+    border-radius: 0.5rem;
+  }
+
+  /* Numeric font */
+  .ep-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+
+  /* Animation helpers */
+  .ep-fade-in {
+    animation: ep-fade-in 200ms ease forwards;
+  }
+  .ep-scale-in {
+    animation: ep-scale-in 150ms ease forwards;
+  }
+
+  /* Error state */
+  .ep-error {
+    padding: 0.75rem 1rem;
+    border-radius: 0.625rem;
+    font-size: 0.875rem;
+    background: rgba(192,57,43,0.08);
+    border: 1px solid rgba(192,57,43,0.20);
+    color: var(--ep-red);
+  }
+  [data-theme="dark"] .ep-error {
+    background: rgba(239,68,68,0.10);
+    border-color: rgba(239,68,68,0.22);
+  }
+
 }

@@ -37,6 +37,9 @@ export function useTransactionSummary(filters?: TransactionFilters) {
   })
 }
 
+/** Alias para uso no Dashboard */
+export const useTransactionsSummary = useTransactionSummary
+
 export function useDeposit() {
   const queryClient = useQueryClient()
   return useMutation({

@@ -10,3 +10,28 @@ export {
   useBuy,
   useSell,
 } from './useTransactions'
+
+export {
+  useCategories,
+  useCategoryById,
+  useCreateCategory,
+  useUpdateCategory,
+  useDeleteCategory,
+} from './useCategories'
+
+export {
+  useFinancialEntries,
+  useFinancialSummary,
+  useFinancialEntryById,
+  useCreateFinancialEntry,
+  useUpdateFinancialEntry,
+  useDeleteFinancialEntry,
+} from './useFinancialEntries'
+
+export {
+  useClients,
+  useClientById,
+  useCreateClient,
+  useUpdateClient,
+  useArchiveClient,
+} from './useClients'

@@ -7,8 +7,8 @@ export interface Transaction {
   assetId: string | null
   assetSymbol: string | null
   type: TransactionType
-  quantity: number
-  price: number
+  quantity: number | null
+  price: number | null
   total: number
   transactionAt: string
   createdAt: string
